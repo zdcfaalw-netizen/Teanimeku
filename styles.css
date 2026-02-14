@@ -1,0 +1,210 @@
+/* Auth Screen */
+.ios-auth-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: var(--ios-spacing-lg);
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+}
+
+.ios-auth-logo {
+    text-align: center;
+    margin-bottom: 48px;
+}
+
+.ios-auth-logo h1 {
+    font-size: 48px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+}
+
+.ios-auth-logo p {
+    color: var(--ios-text-secondary);
+    font-size: 17px;
+}
+
+.ios-auth-form {
+    width: 100%;
+    max-width: 320px;
+}
+
+/* Profile */
+.ios-profile {
+    padding-bottom: 100px;
+}
+
+.ios-profile-header {
+    text-align: center;
+    padding: var(--ios-spacing-xl);
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.ios-avatar-large {
+    width: 80px;
+    height: 80px;
+    font-size: 32px;
+    margin: 0 auto 16px;
+    border: 3px solid white;
+}
+
+.ios-profile-stats {
+    display: flex;
+    justify-content: space-around;
+    padding: var(--ios-spacing-md);
+    background: var(--ios-bg-secondary);
+    margin-bottom: var(--ios-spacing-md);
+}
+
+.ios-profile-stats div {
+    text-align: center;
+}
+
+.ios-profile-stats span {
+    display: block;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--ios-blue);
+}
+
+.ios-profile-stats label {
+    font-size: 13px;
+    color: var(--ios-text-secondary);
+}
+
+/* Feed */
+.ios-feed-input {
+    display: flex;
+    gap: 12px;
+    padding: var(--ios-spacing-md);
+    background: var(--ios-bg-secondary);
+    margin-bottom: var(--ios-spacing-md);
+}
+
+.ios-feed-input input {
+    flex: 1;
+}
+
+.ios-feed-list {
+    padding: 0 var(--ios-spacing-md);
+}
+
+.ios-feed-item {
+    background: var(--ios-bg-secondary);
+    border-radius: var(--ios-radius-lg);
+    padding: var(--ios-spacing-md);
+    margin-bottom: var(--ios-spacing-md);
+}
+
+.ios-feed-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.ios-feed-time {
+    font-size: 13px;
+    color: var(--ios-gray);
+}
+
+.ios-feed-actions {
+    display: flex;
+    gap: 16px;
+    margin-top: 12px;
+}
+
+.ios-feed-actions button {
+    background: transparent;
+    border: none;
+    color: var(--ios-text-secondary);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* Store */
+.ios-store-balance {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: var(--ios-spacing-lg);
+    text-align: center;
+    margin: var(--ios-spacing-md);
+    border-radius: var(--ios-radius-lg);
+}
+
+.ios-store-balance span {
+    font-size: 15px;
+    opacity: 0.8;
+}
+
+.ios-store-balance h2 {
+    font-size: 32px;
+    margin-top: 4px;
+}
+
+.ios-store-items {
+    padding: 0 var(--ios-spacing-md);
+}
+
+.ios-store-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ios-store-icon {
+    font-size: 32px;
+}
+
+.ios-store-info {
+    flex: 1;
+}
+
+.ios-store-info h4 {
+    margin-bottom: 4px;
+}
+
+.ios-store-info p {
+    color: var(--ios-text-secondary);
+    font-size: 15px;
+}
+
+/* Video Player */
+.ios-video-player {
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: #000;
+}
+
+.ios-video-player video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.ios-anime-detail {
+    padding: var(--ios-spacing-md);
+}
+
+.ios-anime-meta {
+    display: flex;
+    gap: 16px;
+    margin-top: 12px;
+    color: var(--ios-text-secondary);
+}
+
+/* Search Results */
+.ios-search-results {
+    padding: var(--ios-spacing-md);
+}
+
+/* Tab Bar Hidden */
+.ios-tab-bar {
+    display: none;
+}
+
+.ios-tab-bar[style*="flex"] {
+    display: flex !important;
+}

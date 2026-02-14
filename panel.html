@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#000000">
+    <title>NanimeX Panel</title>
+    <link rel="stylesheet" href="/styles.css">
+    <style>
+        :root {
+            --panel-primary: #6366f1;
+            --panel-secondary: #8b5cf6;
+            --panel-success: #10b981;
+            --panel-warning: #f59e0b;
+            --panel-danger: #ef4444;
+        }
+        
+        .panel-login {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+            padding: 24px;
+        }
+        
+        .panel-login h1 {
+            font-size: 36px;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .panel-login p {
+            color: var(--ios-text-secondary);
+            margin-bottom: 32px;
+        }
+        
+        .panel-code-input {
+            width: 100%;
+            max-width: 300px;
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+        
+        .panel-code-input input {
+            flex: 1;
+            text-align: center;
+            font-size: 24px;
+            letter-spacing: 8px;
+            font-weight: 700;
+        }
+        
+        .panel-container {
+            display: none;
+            padding-bottom: 100px;
+        }
+        
+        .panel-header {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            padding: 24px;
+            text-align: center;
+        }
+        
+        .panel-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            padding: 16px;
+        }
+        
+        .panel-stat-card {
+            background: var(--ios-bg-secondary);
+            border-radius: 16px;
+            padding: 16px;
+            text-align: center;
+        }
+        
+        .panel-stat-card h3 {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--panel-primary);
+            margin-bottom: 4px;
+        }
+        
+        .panel-stat-card p {
+            font-size: 13px;
+            color: var(--ios-text-secondary);
+        }
+        
+        .panel-menu {
+            padding: 16px;
+        }
+        
+        .panel-section {
+            margin-bottom: 24px;
+        }
+        
+        .panel-section h4 {
+            font-size: 13px;
+            text-transform: uppercase;
+            color: var(--ios-gray);
+            margin-bottom: 12px;
+            padding-left: 8px;
+        }
+        
+        .panel-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
+            background: var(--ios-bg-secondary);
+            border-radius: 12px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .panel-item:active {
+            transform: scale(0.98);
+            background: var(--ios-bg-tertiary);
+        }
+        
+        .panel-item-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+        
+        .panel-item-icon.purple { background: rgba(99, 102, 241, 0.2); }
+        .panel-item-icon.green { background: rgba(16, 185, 129, 0.2); }
+        .panel-item-icon.orange { background: rgba(245, 158, 11, 0.2); }
+        .panel-item-icon.red { background: rgba(239, 68, 68, 0.2); }
+        .panel-item-icon.blue { background: rgba(59, 130, 246, 0.2); }
+        .panel-item-icon.pink { background: rgba(236, 72, 153, 0.2); }
+        
+        .panel-item-content {
+            flex: 1;
+        }
+        
+        .panel-item-content h5 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+        
+        .panel-item-content p {
+            font-size: 13px;
+            color: var(--ios-text-secondary);
+        }
+        
+        .panel-item-arrow {
+            color: var(--ios-gray);
+        }
+        
+        /* Modal Forms */
+        .panel-form-group {
+            margin-bottom: 16px;
+        }
+        
+        .panel-form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--ios-text-secondary);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+        }
+        
+        .panel-form-group input,
+        .panel-form-group textarea,
+        .panel-form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            background: var(--ios-bg-tertiary);
+            border: 1px solid var(--ios-bg-elevated);
+            border-radius: 10px;
+            color: var(--ios-text-primary);
+            font-size: 16px;
+        }
+        
+        .panel-form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .panel-form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        
+        .panel-tag-input {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 8px;
+            background: var(--ios-bg-tertiary);
+            border-radius: 10px;
+            min-height: 44px;
+        }
+        
+        .panel-tag {
+            background: var(--panel-primary);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+        
+        .panel-file-upload {
+            border: 2px dashed var(--ios-bg-elevated);
+            border-radius: 12px;
+            padding: 32px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .panel-file-upload:hover {
+            border-color: var(--panel-primary);
+            background: rgba(99, 102, 241, 0.1);
+        }
+        
+        .panel-file-upload input {
+            display: none;
+        }
+        
+        .panel-btn-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+        
+        .panel-btn-group button {
+            flex: 1;
+        }
+        
+        /* Anime List in Panel */
+        .panel-anime-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .panel-anime-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: var(--ios-bg-tertiary);
+            border-radius: 10px;
+            margin-bottom: 8px;
+        }
+        
+        .panel-anime-item img {
+            width: 60px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+        
+        .panel-anime-item-info {
+            flex: 1;
+        }
+        
+        .panel-anime-item-info h6 {
+            font-size: 15px;
+            margin-bottom: 4px;
+        }
+        
+        .panel-anime-item-info span {
+            font-size: 13px;
+            color: var(--ios-text-secondary);
+        }
+        
+        .panel-anime-item-actions {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .panel-anime-item-actions button {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            border: none;
+            background: var(--ios-bg-elevated);
+            color: var(--ios-text-primary);
+            cursor: pointer;
+        }
+        
+        /* Notification Preview */
+        .panel-notif-preview {
+            background: var(--ios-bg-tertiary);
+            border-radius: 12px;
+            padding: 16px;
+            margin-top: 16px;
+        }
+        
+        .panel-notif-preview-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+        
+        .panel-notif-preview-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--panel-primary);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+        
+        .panel-notif-preview-content h6 {
+            font-size: 15px;
+            font-weight: 600;
+        }
+        
+        .panel-notif-preview-content p {
+            font-size: 13px;
+            color: var(--ios-text-secondary);
+        }
+        
+        /* VIP Tiers */
+        .panel-vip-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        
+        .panel-vip-card {
+            background: var(--ios-bg-tertiary);
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .panel-vip-card:hover {
+            border-color: var(--panel-primary);
+        }
+        
+        .panel-vip-card.active {
+            border-color: var(--panel-primary);
+            background: rgba(99, 102, 241, 0.1);
+        }
+        
+        .panel-vip-card h5 {
+            font-size: 18px;
+            margin-bottom: 4px;
+        }
+        
+        .panel-vip-card .price {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--panel-primary);
+        }
+        
+        /* Bottom Bar */
+        .panel-bottom-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--ios-bg-secondary);
+            border-top: 1px solid var(--ios-bg-tertiary);
+            padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+            display: flex;
+            justify-content: space-around;
+            z-index: 1000;
+        }
+        
+        .panel-bottom-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            background: transparent;
+            border: none;
+            color: var(--ios-gray);
+            font-size: 11px;
+            cursor: pointer;
+        }
+        
+        .panel-bottom-item.active {
+            color: var(--panel-primary);
+        }
+        
+        .panel-bottom-item span:first-child {
+            font-size: 24px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="panel-login" class="panel-login">
+        <h1>🔐 NanimeX Panel</h1>
+        <p>Owner Access Only</p>
+        <div class="panel-code-input">
+            <input type="password" id="owner-code" placeholder="••••••" maxlength="10">
+        </div>
+        <button class="ios-btn ios-btn-primary ios-btn-full" onclick="panelLogin()">Masuk</button>
+        <p style="margin-top: 16px; font-size: 13px; color: var(--ios-gray);">Kode: NANIMEX2024</p>
+    </div>
+
+    <!-- Main Panel -->
+    <div id="panel-container" class="panel-container">
+        <div class="panel-header">
+            <h2>👑 Owner Panel</h2>
+            <p id="owner-email">owner@nanime.id</p>
+        </div>
+
+        <div class="panel-stats">
+            <div class="panel-stat-card">
+                <h3 id="stat-users">0</h3>
+                <p>Total Users</p>
+            </div>
+            <div class="panel-stat-card">
+                <h3 id="stat-anime">0</h3>
+                <p>Total Anime</p>
+            </div>
+            <div class="panel-stat-card">
+                <h3 id="stat-views">0</h3>
+                <p>Total Views</p>
+            </div>
+            <div class="panel-stat-card">
+                <h3 id="stat-balance">∞</h3>
+                <p>Saldo Owner</p>
+            </div>
+        </div>
+
+        <div class="panel-menu">
+            <div class="panel-section">
+                <h4>Content Management</h4>
+                <div class="panel-item" onclick="showAddAnime()">
+                    <div class="panel-item-icon purple">🎬</div>
+                    <div class="panel-item-content">
+                        <h5>Tambah Anime</h5>
+                        <p>Upload anime baru & episode</p>
+                    </div>
+                    <div class="panel-item-arrow">›</div>
+                </div>
+                <div class="panel-item" onclick="showManageAnime()">
+                    <div class="panel-item-icon blue">📝</div>
+                    <div class="panel-item-content">
+                        <h5>Kelola Anime</h5>
+                        <p>Edit atau hapus anime</p>
+                    </div>
+                    <div class="panel-item-arrow">›</div>
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <h4>Shop & VIP</h4>
+                <div class="panel-item" onclick="showManageItems()">
+                    <div class="panel-item-icon green">🛍️</div>
+                    <div class="panel-item-content">
+                        <h5>Kelola Item</h5>
+                        <p>Border, badge, banner shop</p>
+                    </div>
+                    <div class="panel-item-arrow">›</div>
+                </div>
+                <div class="panel-item" onclick="showManageVIP()">
+                    <div class="panel-item-icon orange">👑</div>
+                    <div class="panel-item-content">
+                        <h5>Kelola VIP</h5>
+                        <p>Tier & benefit VIP</p>
+                    </div>
+                    <div class="panel-item-arrow">›</div>
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <h4>Events & News</h4>
+                <div class="panel-item" onclick="showAddEvent()">
+                    <div class="panel-item-icon pink">🎉</div>
+                    <div class="panel-item-content">
+                        <h5>Buat Event</h5>
+                        <p>Event & promo terbaru</p>
+                    </div>
+                    <div class="panel-item-arrow">›</div>
+                </div>
+                <div class="panel-item" onclick="showAddAnnouncement()">
+                    <div class="panel-item-icon purple">📢</div>
+                    <div class="panel-item-content">
+                        <h5>Pengumuman</h5>
+                        <p>Berita & info penting</p>
+                    </div>
+                    <div class="panel-item-arrow">›</div>
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <h4>Notifications</h4>
+                <div class="panel-item" onclick="showSendNotification()">
+                    <div class="panel-item-icon red">🔔</div>
+                    <div class="panel-item-content">
+                        <h5>Kirim Notifikasi</h5>
+                        <p>Push notif ke semua user</p>
+                    </div>
+                    <div class="panel-item-arrow">›</div>
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <h4>System</h4>
+                <div class="panel-item" onclick="showUserManagement()">
+                    <div class="panel-item-icon blue">👥</div>
+                    <div class="panel-item-content">
+                        <h5>Manajemen User</h5>
+                        <p>Lihat & edit data user</p>
+                    </div>
+                    <div class="panel-item-arrow">›</div>
+                </div>
+                <div class="panel-item" onclick="panelLogout()">
+                    <div class="panel-item-icon red">🚪</div>
+                    <div class="panel-item-content">
+                        <h5>Keluar</h5>
+                        <p>Logout dari panel</p>
+                    </div>
+                    <div class="panel-item-arrow">›</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="/panel.js"></script>
+</body>
+</html>
